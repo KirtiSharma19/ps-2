@@ -174,7 +174,11 @@ const handleReject = async () => {
         ? "Admin"
         : `${userData?.name} (${userData?.email})`;
 
-      const userId = userData?._id.toString()!;
+      const userId = userData?._id?.toString();
+
+      if (!userId) {
+      throw new Error("User ID not found");
+      }
 
       const kitToken =
         ZegoUIKitPrebuilt.generateKitTokenForTest(
